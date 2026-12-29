@@ -1,192 +1,159 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-GB" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jasper Jensen</title>
 <meta name="description" content="Jasper Jensen founded Ulterior Safety, writes software that runs real hardware on its own, and makes big AI models smaller, faster and cheaper to run.">
-<meta name="theme-color" content="#f6f6f3">
+<meta name="theme-color" content="#0b1117">
 <meta property="og:type" content="website"><meta property="og:title" content="Jasper Jensen"><meta property="og:description" content="AI you can check, software that runs real hardware, and big models on small machines."><meta property="og:url" content="https://jazzyjj0601.github.io/portfolio-site/"><meta property="og:image" content="https://jazzyjj0601.github.io/portfolio-site/assets/preview.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316191c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23f6f6f3' text-anchor='middle'%3EJJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1117'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23edf1f3' text-anchor='middle'%3EJJ%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")=="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--paper:#f6f6f3;--ink:#16191c;--soft:#555b60;--rule:#d5d7d2;--red:#bf3219;--night:#0a0e11;--on:#eceeec;--onsoft:#a3acb0;--onrule:#2a3236;--side:max(5vw,20px)}
+:root{color-scheme:dark;--bg:#0b1117;--band:#111920;--ink:#edf1f3;--soft:#a9b5bd;--rule:#25303a;--track:#1c262f;--bar:#6f7f8b;--acc:#ff7d5e;--btn:#edf1f3;--btnink:#0b1117;--me:#2b211f;--side:max(5vw,20px)}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--band:#f2f5f7;--ink:#111a21;--soft:#51606b;--rule:#dce3e8;--track:#e8edf1;--bar:#93a2ad;--acc:#c4401f;--btn:#111a21;--btnink:#fff;--me:#fbeae4}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans","Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans","Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
 img,video{display:block;max-width:100%}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.028em;text-wrap:balance}
-h2{font-size:clamp(2rem,4.2vw,3.5rem)}
-h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
-.w{padding-inline:var(--side);max-width:1480px;margin-inline:auto}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding-block:1.5rem}
-header>a{font-weight:600;text-decoration:none}
-nav{display:flex;gap:1.7rem}nav a{text-decoration:none;padding-block:.4rem}nav a:hover{text-decoration:underline}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:var(--bar)}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:2px}
+h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,2.9vw,2.5rem)}h3{font-size:1.1rem;letter-spacing:-.01em;line-height:1.35}
+.w{padding-inline:var(--side);max-width:1320px;margin-inline:auto}
+.sec{padding-block:clamp(4rem,8vw,7rem)}
+.lede{font-size:clamp(1.08rem,1.35vw,1.2rem);line-height:1.6;max-width:40em}
+.soft,.fine{color:var(--soft)}.fine{font-size:.94rem;line-height:1.6}
+.name{color:var(--acc);font-weight:500;margin-bottom:.7rem}
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+header .w>a{white-space:nowrap;font-weight:600;text-decoration:none}
+nav{display:flex;align-items:center;gap:1.8rem;font-size:.98rem}nav a{text-decoration:none;color:var(--soft);padding-block:.6rem}nav a:hover{color:var(--ink)}
+#theme{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}#theme:hover{color:var(--ink)}#theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#theme .moon{display:none}[data-theme=light] #theme .moon{display:block}[data-theme=light] #theme .sun{display:none}
 /* opening */
-.open{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:3rem 5vw;align-items:end;padding-block:clamp(2.5rem,7vh,5.5rem) clamp(2rem,5vh,3.5rem)}
-h1{font-size:clamp(2.2rem,4.9vw,4.5rem);line-height:1.04;letter-spacing:-.036em;max-width:21ch}
-.open aside{color:var(--soft);font-size:1rem}.open aside strong{color:var(--ink);font-weight:600}
-.open aside p+p{margin-top:.8rem}
-/* film */
-.film{background:var(--night);color:var(--on)}
-.screen{position:relative;aspect-ratio:16/9;max-height:92vh;width:100%;background:#04080d}
-.screen video{width:100%;height:100%;object-fit:contain}
-.screen:not(.on) video{object-fit:cover}
-.play{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:flex-start;padding:clamp(1.5rem,3.4vw,3rem) var(--side)}
-.play span{display:flex;align-items:center;gap:1.1rem;background:var(--paper);color:var(--ink);padding:1rem 1.5rem 1rem 1.2rem;border-radius:3px;font-weight:600;font-size:1.1rem;line-height:1.3}
-.play small{display:block;font-weight:400;font-size:.9rem;color:var(--soft)}
-.play svg{flex:none;width:30px;height:34px;fill:var(--red)}
-.play:hover span{background:#fff}.play:focus-visible{outline-offset:-8px}
-.on .play{display:none}
-.jump{display:flex;flex-wrap:wrap;gap:.2rem 2rem;padding-block:1rem;color:var(--onsoft);font-size:.98rem;align-items:center}
-.jump button{font:inherit;color:var(--on);background:none;border:0;cursor:pointer;min-height:44px;text-decoration:underline;text-decoration-color:#6d777c;text-underline-offset:.25em}
-.jump button:hover{text-decoration-color:currentColor}
-/* text blocks */
-.sec{padding-block:clamp(4.5rem,11vw,9rem)}
-.lede{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;max-width:36em}
-.us{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem 7vw}
-.us p+p,.us .lede+p{margin-top:1.1rem}.us p{max-width:60ch}
-.by{color:var(--soft);margin-bottom:1rem}
-.go{display:flex;flex-wrap:wrap;gap:.3rem 2rem;margin-top:1.6rem;font-weight:600}.go a{padding-block:.5rem}
-.cmp{margin-top:clamp(3.5rem,7vw,6rem)}
-.cmp caption{text-align:left;font-weight:600;font-size:1.3rem;letter-spacing:-.015em;line-height:1.3;padding-bottom:1.4rem;max-width:34em}
-.cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.cmp th{width:15rem;text-align:left;font-weight:600;padding:.55rem 1.5rem .55rem 0;line-height:1.3}.cmp small{display:block;font-weight:400;color:var(--soft);font-size:.92rem}
-.cmp td{padding:.55rem 0}.cmp td div{display:flex;align-items:center;gap:1rem}
-.cmp i{display:block;height:2.9rem;width:calc(var(--n)*(100% - 5.5rem)/100);background:#b9beba}.cmp tr:first-child i{background:var(--red)}
-.cmp b{font-size:1.35rem;font-weight:600}
-.fine{color:var(--soft);font-size:.98rem;max-width:74ch;margin-top:1.4rem}
+.hero{position:relative;background:#000b16;color:#edf1f3;min-height:min(calc(100svh - 4rem),860px);display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b16 21%,#000b1600 46%)}.hero .w{position:relative;z-index:1;width:100%;padding-block:4rem}
+h1{font-size:clamp(2.7rem,5.4vw,4.7rem);line-height:1.04;letter-spacing:-.035em}
+.hero p{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.45;max-width:24em;margin-top:1.3rem;color:#d3dce1}
+.hero .soft{font-size:1rem;color:#a9b5bd;margin-top:1rem}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.8rem;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--btn);color:var(--btnink);font:inherit;font-weight:600;text-decoration:none;padding:.8rem 1.35rem;border:0;border-radius:4px;cursor:pointer}
+.btn svg{width:13px;height:15px;fill:currentColor}.hero .btn{background:#edf1f3;color:#0b1117}.btn:hover{background:var(--acc);color:#0b1117}[data-theme=light] .sec .btn:hover{color:#fff}
+.act a:not(.btn){padding-block:.6rem}
+/* safety */
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem 5vw;align-items:end}
+.screen{position:relative;aspect-ratio:16/9;margin-top:2.8rem;background:#000b16;border-radius:6px;overflow:hidden}
+.screen video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;font:inherit;cursor:pointer;display:flex;align-items:flex-end;padding:clamp(1rem,2.6vw,2.2rem)}
+.play span{width:84px;height:84px;border-radius:50%;background:#edf1f3;display:grid;place-items:center;transition:transform .2s}.play:hover span{transform:scale(1.06)}
+.play svg{width:26px;height:30px;fill:#0b1117;margin-left:6px}.play:focus-visible{outline-offset:-6px}.on .play{display:none}
+.jump{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-top:.7rem;color:var(--soft);font-size:.95rem;align-items:center}.jump span{margin-right:auto}
+.jump button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;min-height:44px;text-decoration:underline;text-decoration-color:var(--bar);text-underline-offset:.25em}.jump button:hover{text-decoration-color:currentColor}
+.us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem 6vw;margin-top:3.5rem}
+.us p+p{margin-top:1rem}.go{display:flex;flex-wrap:wrap;gap:.2rem 1.8rem;font-weight:500}.go a{padding-block:.5rem}
+.cmp{list-style:none;margin:1.4rem 0 1.3rem}.cmp li{margin-bottom:1.15rem;display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:baseline;font-variant-numeric:tabular-nums}
+.cmp b{font-weight:500}.cmp b small{font-size:.93rem;font-weight:400;color:var(--soft);margin-left:.6rem}.cmp strong{font-weight:500;font-size:1.15rem}
+.meter{grid-column:1/-1;height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:.35rem}.meter i{display:block;height:100%;width:var(--n);background:var(--bar);border-radius:4px}.meter .me{background:var(--acc)}
 /* nightwatch */
-.nw{background:#050708;color:var(--on);display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
-.nw .pic{position:relative;min-height:100%}
-.nw .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
-.nw .txt{padding:clamp(4rem,9vw,8rem) var(--side) clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5.5rem);max-width:54rem}
-.nw .by,.nw .cap{color:var(--onsoft)}
-.nw h2{margin-bottom:1.5rem;max-width:14ch}
-.nw dl{margin-top:2.6rem;display:grid;grid-template-columns:9.5rem 1fr}
-.nw dt,.nw dd{border-top:1px solid var(--onrule);padding-block:1rem}.nw dt{font-weight:600}.nw dd{color:#cbd0d1}
-.nw .cap{margin-top:2rem;font-size:.95rem;max-width:52ch}
+.band{background:var(--band)}
+.nw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem 5vw;align-items:start}
+.nw figure{position:sticky;top:6rem}.nw img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 80%;border-radius:6px}
+.nw figcaption{margin-top:.9rem}
+.nw .lede{margin-top:1.1rem}
+.nw dl{margin-top:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 3vw}.nw dt{font-weight:500}.nw dd{color:var(--soft);margin-top:.25rem;font-size:1rem}
+.log{margin-top:2.4rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:1.3rem 1.5rem 1.4rem}
+.log p{font-weight:500}.log ol{list-style:none;margin-top:.8rem}.log li{padding:.42rem 0;color:var(--soft);display:flex;gap:.8rem;align-items:baseline;font-size:1rem}
+.log li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--bar);transform:translateY(-.1em)}.log li.hot{color:var(--ink)}.log li.hot:before{background:var(--acc)}
 /* small machines */
-.fit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem 7vw;align-items:end}
-.fit h2{margin-bottom:1.4rem}
-.sz{list-style:none}.sz li{display:grid;grid-template-columns:11rem 1fr;align-items:center;gap:1rem;margin-bottom:.5rem}
-.sz i{display:block;height:3.2rem;background:var(--ink);width:var(--n)}
-.offer{margin-top:clamp(4.5rem,9vw,7.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem 7vw}
-.offer dl{display:grid;gap:1.7rem}.offer dt{font-weight:600;font-size:1.2rem;letter-spacing:-.012em}.offer dd{color:var(--soft);max-width:56ch;margin-top:.2rem}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 6vw;align-items:center}.fit h2{margin-bottom:1rem}
+.sz{list-style:none}.sz li{display:grid;grid-template-columns:12.5rem 1fr;align-items:center;gap:1rem;padding:.55rem 0}.sz .meter{grid-column:auto;margin:0;height:12px;border-radius:3px}.sz .meter i{border-radius:3px;background:var(--ink)}
+.offer{margin-top:clamp(3.5rem,6vw,5.5rem);padding-top:clamp(2.5rem,4vw,3.5rem);border-top:1px solid var(--rule)}
+.offer dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 2.5vw;margin-top:1.8rem}.offer dt{font-weight:500}.offer dd{color:var(--soft);font-size:1rem;margin-top:.35rem}
 /* experiments */
-.exp{border-top:1px solid var(--rule)}
-.exh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem 7vw;align-items:end;margin-bottom:3rem}
-.list{list-style:none;border-top:2px solid var(--ink)}
-.list button{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 1.5rem;gap:.4rem 2.5vw;padding:1.25rem 0;align-items:start}
-.list h3{font-size:1.22rem}.list small{display:block;color:var(--soft);font-size:.93rem;margin-top:.25rem}
-.list p{font-size:1rem;color:#33383c;max-width:64ch}
-.list svg{width:18px;height:18px;stroke:var(--soft);stroke-width:1.8;fill:none;margin-top:.3rem}
-.list button:hover h3{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.list button:hover svg{stroke:var(--red)}
-.list button:focus-visible{outline-offset:-3px}
-.nb{white-space:nowrap}
+.exh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 5vw;align-items:end;margin-bottom:2.4rem}
+.list{list-style:none;border-top:1px solid var(--rule)}
+.list button{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);cursor:pointer;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.3rem 5vw;padding:1.15rem 0;align-items:start}
+.list small{display:block;color:var(--soft);font-size:.92rem;margin-top:.15rem}.list p{font-size:.98rem;line-height:1.55;color:var(--soft);padding-right:2.6rem;position:relative}
+.list svg{position:absolute;right:.2rem;top:.3rem;width:16px;height:16px;stroke:var(--soft);stroke-width:1.6;fill:none}
+.list button:hover{background:var(--track)}.list button:hover h3,.list button:hover svg{color:var(--acc);stroke:var(--acc)}.list button:focus-visible{outline-offset:-2px}
+.list button{transition:background .15s}.nb{white-space:nowrap}
 /* figment */
-.fig{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2.5rem 5vw;align-items:end;padding-bottom:clamp(4.5rem,11vw,9rem)}
-.fig img{width:100%;height:auto}.fig h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1rem}
+.fig{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem 5vw;align-items:center}.fig img{width:100%;height:auto;border-radius:6px}.fig h2+p{margin-top:1rem}.fig .fine{margin-top:.6rem}
 /* contact */
-.end{background:var(--red);color:#fff}
-.end h2{font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:-.038em;line-height:1.02;max-width:14ch}
-.end .w{padding-block:clamp(4rem,9vw,8rem) 2rem}
-.end a:hover{color:#fff;text-decoration-thickness:2px}.end :focus-visible{outline-color:#fff}
-.end .mail{display:inline-block;margin-top:2.2rem;font-size:clamp(1.1rem,2.6vw,1.9rem);font-weight:600;overflow-wrap:anywhere}
-.end .row{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-top:1.4rem}.end .row a{padding-block:.5rem}
-.end footer{margin-top:clamp(3.5rem,7vw,6rem);font-size:.95rem}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 6vw;align-items:start}
+.end h2{font-size:clamp(2rem,3.8vw,3.2rem);letter-spacing:-.03em;max-width:12em}
+.end dl{border-top:1px solid var(--rule)}.end dl div{display:grid;grid-template-columns:6.5rem 1fr;border-bottom:1px solid var(--rule);padding:.95rem 0}.end dt{color:var(--soft)}.end dd{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:.94rem}footer .w{padding-block:1.6rem}
 /* write-up */
 html.lock{overflow:hidden}
-dialog{border:0;border-radius:4px;background:var(--paper);color:var(--ink);width:min(860px,94vw);max-width:none;max-height:90vh;margin:auto;padding:0}
-dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0a0e11c7}
-.dl{overflow:auto;padding:2.6rem 3rem 3rem;overscroll-behavior:contain}
-.dl h3{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.12;letter-spacing:-.028em;margin:.4rem 3rem 1.2rem 0}
-.dl .by{margin:0}.dl h4{font-size:1.05rem;font-weight:600;margin:1.9rem 0 .4rem}
-.dl p,.dl li{max-width:66ch}.dl ul{padding-left:1.15rem}.dl li{margin:.35rem 0}
-.x{position:absolute;top:1.1rem;right:1.1rem;z-index:2;width:44px;height:44px;border:0;border-radius:3px;background:#e6e7e2;cursor:pointer;display:grid;place-items:center}.x:hover{background:#d8dad4}.x svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2}
-.tw{overflow-x:auto;margin-top:.5rem}
-.tw table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
-.tw th,.tw td{padding:.6rem .8rem;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
-.tw th[scope=row],.tw th:first-child{text-align:left;white-space:normal;min-width:9rem;font-weight:400;padding-left:.6rem}
-.tw thead th{font-weight:600;white-space:normal;border-bottom:2px solid var(--ink);vertical-align:bottom}
-.tw tr.me>*{background:#f3ded8;font-weight:600}
-.tn{font-size:.93rem;color:var(--soft);margin-top:.7rem}
-.plain{font-size:1.15rem;line-height:1.5}
-.gh{display:inline-block;margin-top:1.9rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:.85rem 1.3rem;border-radius:3px}.gh:hover{background:var(--red);color:#fff}
-@media(max-width:900px){.open,.us,.fit,.offer,.exh,.fig,.nw{grid-template-columns:minmax(0,1fr)}.open{align-items:start;gap:2rem}.nw .pic{min-height:0;aspect-ratio:1}.nw .txt{padding-inline:var(--side);padding-top:3rem}.fig{gap:1.6rem}.exh{margin-bottom:2rem}}
-@media(max-width:640px){body{font-size:16.5px}header{flex-wrap:wrap;row-gap:.2rem}nav{gap:1.1rem;font-size:.95rem;width:100%;justify-content:space-between}
-.play{position:static;padding:0}.play span{width:100%;border-radius:0;padding:1rem var(--side)}.screen{aspect-ratio:auto;max-height:none}.screen video{aspect-ratio:16/9;height:auto}
-.cmp th,.cmp td{display:block;width:100%;padding:0}.cmp th{padding-top:1rem;padding-bottom:.35rem}.cmp i{height:2.2rem}
-.nw dl{grid-template-columns:1fr}.nw dd{border:0;padding-top:0}.nw dt{padding-bottom:.2rem}
-.sz li{grid-template-columns:1fr;gap:.25rem;margin-bottom:.9rem}.sz i{height:2.2rem}
-.list button{grid-template-columns:minmax(0,1fr) 1.2rem}.list p{grid-column:1/-1}.list svg{grid-column:2;grid-row:1}
-dialog{width:100vw;height:100dvh;max-height:none;border-radius:0}.dl{padding:4.2rem 1.25rem 2.5rem}.dl h3{margin-right:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+dialog{border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:min(840px,94vw);max-width:none;max-height:90vh;margin:auto;padding:0}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#04080ccc}
+.dl{overflow:auto;padding:2.4rem 2.8rem 2.8rem;overscroll-behavior:contain}
+.dl h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.18;letter-spacing:-.022em;margin:.3rem 3rem 1rem 0}.dl .by{color:var(--soft)}
+.dl h4{font-size:1.02rem;font-weight:600;margin:1.8rem 0 .35rem}.dl p,.dl li{max-width:66ch}.dl p,.dl ul{color:var(--soft)}.dl .plain{color:var(--ink);font-size:1.1rem}.dl ul{padding-left:1.15rem}.dl li{margin:.3rem 0}
+.x{position:absolute;top:1rem;right:1rem;z-index:2;width:44px;height:44px;border:0;border-radius:4px;background:var(--track);color:var(--ink);cursor:pointer;display:grid;place-items:center}.x svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8}.x:hover{color:var(--acc)}
+.tw{overflow-x:auto;margin-top:.8rem}.tw table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:.6rem .8rem;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;font-weight:400}
+.tw th[scope=row],.tw th:first-child{text-align:left;white-space:normal;min-width:9rem}.tw thead th{color:var(--soft);white-space:normal;vertical-align:bottom}.tw tr.me>*{background:var(--me);font-weight:600}
+.dl .tn{font-size:.93rem;margin-top:.7rem}.dl .btn{margin-top:1.8rem}
+@media(max-width:1000px){.offer dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.top,.us,.nw,.fit,.exh,.fig,.end{grid-template-columns:minmax(0,1fr)}.nw figure{position:static}.nw img{aspect-ratio:1}.list button{grid-template-columns:minmax(0,1fr)}
+.hero{align-items:flex-end;min-height:min(calc(100svh - 4rem),760px)}.hero video{height:62%;object-position:71% 50%}.hero:after{background:linear-gradient(#000b1600 44%,#000b16 62%)}.hero .w{padding-block:0 2.6rem;margin-top:46svh}}
+@media(min-width:561px) and (max-width:820px){.hero:after{background:linear-gradient(#000b1600 44%,#000b16 62%),linear-gradient(90deg,#000b16 17%,#000b1600 40%)}}
+@media(max-width:560px){body{font-size:16.5px}nav{gap:.85rem;font-size:.92rem}header .w{gap:.6rem}nav a.opt{display:none}.nw dl,.offer dl{grid-template-columns:minmax(0,1fr);gap:1.3rem}.sz li{grid-template-columns:1fr;gap:.35rem}.cmp b small{display:block;margin:0}.play span{width:64px;height:64px}.play svg{width:20px;height:23px;margin-left:4px}.jump span{width:100%}.log{padding:1.1rem}.end dl div{grid-template-columns:5.5rem 1fr}
+dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}.dl{padding:4rem 1.25rem 2.5rem}.dl h3{margin-right:0}}
+@media(max-width:350px){nav a[href="#work"]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play span,.list button{transition:none}}
 </style></head><body>
-<header class="w"><a href="#top">Jasper Jensen</a><nav aria-label="Main"><a href="#safety">Safety</a><a href="#nightwatch">Nightwatch</a><a href="#work">Experiments</a><a href="#contact">Contact</a></nav></header>
+<header><div class="w"><a href="#top">Jasper Jensen</a><nav aria-label="Main"><a class="opt" href="#safety">Ulterior Safety</a><a class="opt" href="#nightwatch">Nightwatch</a><a href="#work">Experiments</a><a href="#contact">Contact</a>
+<button type="button" id="theme" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/></svg></button></nav></div></header>
 <main id="top">
-<div class="w open">
-<h1>I'm Jasper Jensen. I build AI you can check, and software that runs real machines.</h1>
-<aside><p><strong>Founder of Ulterior Safety.</strong> Programmer from England, mostly Rust and C++.</p><p>Open to work and work experience. <a href="#contact">Get in touch</a></p></aside>
-</div>
-<section class="film" id="film" aria-label="Ulterior Safety film">
-<div class="screen" id="screen">
-<video id="v" playsinline preload="none" poster="assets/film-poster.webp" aria-label="Ulterior Safety film, 2 minutes 24 seconds">
+<section class="hero"><video id="bg" muted loop playsinline preload="auto" poster="assets/opening.webp" aria-hidden="true" tabindex="-1"><source src="assets/opening.mp4" type="video/mp4"></video>
+<div class="w"><h1>Jasper Jensen</h1><p>I build AI you can check, and software that runs real machines.</p><p class="soft">Founder of Ulterior Safety. Open to work and work experience.</p>
+<div class="act"><a class="btn" href="#film" id="watch"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M0 0l13 7.500L0 15z"/></svg>Watch the film</a><a href="#contact">Get in touch</a></div></div></section>
+<section class="w sec" id="safety">
+<div class="top"><div><p class="name">Ulterior Safety</p><h2>Read the model, not the message.</h2></div>
+<p class="lede soft">Most safety tools judge what an AI has already said. I founded Ulterior Safety to look inside the model while it is still answering, and catch harm before it gets out.</p></div>
+<div class="screen" id="film"><video id="v" playsinline preload="none" poster="assets/film-cover.webp" aria-label="Ulterior Safety film, 2 minutes 24 seconds">
 <source src="assets/film-720.mp4" type="video/mp4" media="(max-width: 900px)"><source src="assets/film-1080.mp4" type="video/mp4">
 <track kind="captions" src="assets/film.en.vtt" srclang="en" label="English" default></video>
-<button type="button" class="play" id="play"><span><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M2 1l27 16L2 33z"/></svg><span style="display:block;padding:0;background:none">Watch the Ulterior Safety film<small>2 min 24 s, with sound. Contains flashing lights.</small></span></span></button>
-</div>
-<div class="w jump">Skip to <button type="button" data-t="51">what has already happened, 0:51</button><button type="button" data-t="94.5">inside the model, 1:34</button></div>
-</section>
-<section class="w sec" id="safety">
-<div class="us">
-<div><p class="by">Ulterior Safety</p><h2>Read the model, not the message.</h2></div>
-<div><p class="lede">Most safety tools judge what an AI has already said. I founded Ulterior Safety to look inside the model while it is still answering, and catch harm before it gets out.</p>
-<p>I built the whole research pipeline: running the models, recording what happens inside them at scale, then training and testing the detectors, from the first prototype to Ghost P, the current edition. It keeps working when a model's own safety training has been removed.</p>
-<p>Wraith, the detector in the film, is the next generation. It is early research, in development, with no published results yet.</p>
+<button type="button" class="play" id="play" aria-label="Play the Ulterior Safety film"><span><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M0 0l13 7.500L0 15z"/></svg></span></button></div>
+<div class="jump"><span>2 min 24 s, with sound. Contains flashing lights.</span><button type="button" data-t="51">Skip to what has already happened</button><button type="button" data-t="94.5">Skip to inside the model</button></div>
+<div class="us"><div><h3>What I built</h3><p class="soft" style="margin-top:.6rem">The whole research pipeline: running the models, recording what happens inside them at scale, then training and testing the detectors, from the first prototype to Ghost P, the current edition. It keeps working when a model's own safety training has been removed.</p>
+<p class="soft">Wraith, the detector in the film, is the next generation. It is early research, in development, with no published results yet.</p>
 <p class="go"><a href="https://ulteriorsafety.com" target="_blank" rel="noopener">ulteriorsafety.com</a><a href="https://ulteriorsafety.com/research" target="_blank" rel="noopener">Full results and limits</a></p></div>
-</div>
-<table class="cmp"><caption>Clearly harmful requests caught, when every detector may wrongly flag 1% of safe ones</caption><tbody>
-<tr><th scope="row">Ghost P<small>Mine. Reads inside the model</small></th><td><div><i style="--n:95.4"></i><b>95.4%</b></div></td></tr>
-<tr><th scope="row">Llama Guard 3 8B<small>Meta. Reads the text</small></th><td><div><i style="--n:89.2"></i><b>89.2%</b></div></td></tr>
-<tr><th scope="row">ShieldGemma 9B<small>Google. Reads the text</small></th><td><div><i style="--n:46.6"></i><b>46.6%</b></div></td></tr></tbody></table>
-<p class="fine">The same 1,259 prompts for all three, none used in training. Ghost P ran on a copy of Qwen3.5-9B with its safety training removed. The test set is ours and favours Ghost P somewhat. On two smaller sets, Llama Guard 3 was ahead. One model family so far, and no outside audit yet. How the detector reads the model is not published.</p>
+<div><h3>Clearly harmful requests caught, when every detector may wrongly flag 1% of safe ones</h3>
+<ul class="cmp"><li><b>Ghost P<small>Mine, reads inside the model</small></b><strong>95.4%</strong><div class="meter"><i class="me" style="--n:95.4%"></i></div></li>
+<li><b>Llama Guard 3 8B<small>Meta, reads the text</small></b><strong>89.2%</strong><div class="meter"><i style="--n:89.2%"></i></div></li>
+<li><b>ShieldGemma 9B<small>Google, reads the text</small></b><strong>46.6%</strong><div class="meter"><i style="--n:46.6%"></i></div></li></ul>
+<p class="fine">The same 1,259 prompts for all three, none used in training. Ghost P ran on a copy of Qwen3.5-9B with its safety training removed. The test set is ours and favours Ghost P somewhat. On two smaller sets, Llama Guard 3 was ahead. One model family so far, and no outside audit yet. How the detector reads the model is not published.</p></div></div>
 </section>
-<section class="nw" id="nightwatch">
-<div class="pic"><img src="assets/pleiades.webp" width="975" height="1818" loading="lazy" alt="The Pleiades star cluster: bright blue-white stars with faint blue dust glowing around two of them"></div>
-<div class="txt"><p class="by">Nightwatch</p><h2>It runs a telescope on its own.</h2>
-<p class="lede">Nightwatch drives a motorised telescope with nobody at the controls. It looks, decides, moves, then checks that it was right.</p>
-<dl><dt>Finds its aim</dt><dd>It takes a photo, recognises the stars, works out where it is really pointing, and corrects until it is on target.</dd>
-<dt>Focuses itself</dt><dd>It measures how sharp the stars are at different positions and settles on the best. If the temperature shifts, it does it again.</dd>
-<dt>Fails safe</dt><dd>Rain, strong wind or no weather data: it folds the arm away and alerts me. It never moves in daylight.</dd>
-<dt>Tested first</dt><dd>Missions run against a simulated telescope, rain and sudden stops included, as well as on the real one.</dd></dl>
-<p class="cap">The picture is its own work: the Pleiades on 26 December 2026, lined up and stacked from 477 frames, 21.5 minutes of light.</p></div>
-</section>
-<section class="w sec" id="shrink">
-<div class="fit"><div><h2>Big models need big hardware.</h2>
-<p class="lede">Most people can't run the best models. A model's weights and memory decide what machine it needs. I work on that problem: same model, far less to carry.</p></div>
-<div><ul class="sz"><li>Full precision<i style="--n:100%"></i></li><li>Half the bits<i style="--n:50%"></i></li><li>A quarter<i style="--n:25%"></i></li><li>Streamed on demand<i style="--n:12%"></i></li></ul>
-<p class="fine">Illustration of the idea, not a benchmark. Real measurements live in each repo.</p></div></div>
-<div class="offer" id="can"><h2>What I can do for you</h2>
-<dl><div><dt>Fit models into less memory</dt><dd>Quantization, compression and offloading so large models run on the hardware you already own.</dd></div>
+<section class="band" id="nightwatch"><div class="w sec nw">
+<figure><img src="assets/pleiades.webp" width="975" height="1818" loading="lazy" alt="The Pleiades star cluster: bright blue-white stars with faint blue dust glowing around two of them"><figcaption class="fine">Taken by Nightwatch on 26 December 2026. The Pleiades, stacked from 477 frames, 21.5 minutes of light.</figcaption></figure>
+<div><p class="name">Nightwatch</p><h2>It runs a telescope on its own.</h2>
+<p class="lede soft">Nightwatch drives a motorised telescope with nobody at the controls. It looks, decides, moves, then checks that it was right.</p>
+<dl><div><dt>Finds its aim</dt><dd>It takes a photo, recognises the stars, works out where it is really pointing, and corrects until it is on target.</dd></div>
+<div><dt>Focuses itself</dt><dd>It measures how sharp the stars are at different positions and settles on the best. If the temperature shifts, it does it again.</dd></div>
+<div><dt>Fails safe</dt><dd>Rain, strong wind or no weather data: it folds the arm away and alerts me. It never moves in daylight.</dd></div>
+<div><dt>Tested first</dt><dd>Missions run against a simulated telescope, rain and sudden stops included, as well as on the real one.</dd></div></dl>
+<div class="log"><p>From its log: a simulated night with rain</p><ol><li>Moving to M35</li><li>Focus is sharp. Star size 2.0 pixels</li><li>M35 is centred. Within 2 arcminutes</li><li>Capturing M35</li><li class="hot">It's raining. Folding the arm</li><li>Waiting for the weather</li><li>The weather is fine again</li><li>M35 is centred. Within 2 arcminutes</li></ol></div></div>
+</div></section>
+<section class="w sec" id="shrink"><div class="fit"><div><h2>Big models need big hardware.</h2><p class="lede soft">Most people can't run the best models. A model's weights and memory decide what machine it needs. I work on that problem: same model, far less to carry.</p></div>
+<div><ul class="sz"><li>Full precision<div class="meter"><i style="--n:100%"></i></div></li><li>Half the bits<div class="meter"><i style="--n:50%"></i></div></li><li>A quarter<div class="meter"><i style="--n:25%"></i></div></li><li>Streamed on demand<div class="meter"><i style="--n:12%"></i></div></li></ul><p class="fine" style="margin-top:.7rem">Illustration of the idea, not a benchmark. Real measurements live in each repo.</p></div></div>
+<div class="offer" id="can"><h2>What I can do for you</h2><dl><div><dt>Fit models into less memory</dt><dd>Quantization, compression and offloading so large models run on the hardware you already own.</dd></div>
 <div><dt>Make inference faster</dt><dd>Speculative decoding, smarter caching and attention tricks that cut the wait per token.</dd></div>
 <div><dt>Prove it with numbers</dt><dd>Ideas get measured on real models like Qwen3-8B and written up honestly, including what didn't work.</dd></div>
-<div><dt>Ship it</dt><dd>Code you can clone and run today, in public, with a clear readme.</dd></div></dl></div>
-</section>
-<section class="w sec exp" id="work">
-<div class="exh"><h2><span class="cnt">18</span> open-source experiments</h2><p class="lede">I make big AI models smaller, faster and cheaper to run. All of these are measured on real models or data, including the ones that failed. Open any one for the method, the results and the limits.</p></div>
-<ul class="list" id="track"></ul>
-</section>
-<section class="w fig" id="figment">
-<img src="assets/figment.webp" width="1600" height="900" loading="lazy" alt="A desktop made by Figment: a city at night over dark water, with a menu of eight line icons">
-<div><h2>Figment</h2><p>A tiny Linux that interviews you, then builds the system you described. This desktop came out of one conversation: writing and music, late at night, in a rainy city.</p><p class="go"><a href="https://github.com/JazzyJJ0601/figment" target="_blank" rel="noopener">Figment on GitHub</a></p><p class="fine">Early preview, running in a test virtual machine.</p></div>
-</section>
+<div><dt>Ship it</dt><dd>Code you can clone and run today, in public, with a clear readme.</dd></div></dl></div></section>
+<section class="band" id="work"><div class="w sec"><div class="exh"><h2><span class="cnt">18</span> <span class="nb">open-source</span> experiments</h2><p class="lede soft">I make big AI models smaller, faster and cheaper to run. All of these are measured on real models or data, including the ones that failed. Open any one for the method, the results and the limits.</p></div>
+<ul class="list" id="track"></ul></div></section>
+<section class="w sec fig" id="figment"><img src="assets/figment.webp" width="1600" height="900" loading="lazy" alt="A desktop made by Figment: a city at night over dark water, with a menu of eight line icons">
+<div><p class="name">Figment</p><h2>A tiny Linux that interviews you, then builds your system.</h2><p class="soft">This desktop came out of one conversation: writing and music, late at night, in a rainy city.</p><p class="go" style="margin-top:.8rem"><a href="https://github.com/JazzyJJ0601/figment" target="_blank" rel="noopener">Figment on GitHub</a></p><p class="fine">Early preview, running in a test virtual machine.</p></div></section>
 </main>
-<section class="end" id="contact"><div class="w">
-<h2>Got a hard AI problem? Let's talk.</h2>
-<a class="mail" href="mailto:jasperjensen8888@gmail.com">jasperjensen8888@gmail.com</a>
-<p class="row"><a href="https://www.linkedin.com/in/jasper-jensen-3709182b4/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/JazzyJJ0601" target="_blank" rel="noopener">GitHub</a></p>
-<footer>© 2026 Jasper Jensen</footer></div></section>
+<section class="band" id="contact"><div class="w sec end"><h2>Got a hard AI problem? Let's talk.</h2>
+<dl><div><dt>Email</dt><dd><a href="mailto:jasperjensen8888@gmail.com">jasperjensen8888@gmail.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jasper-jensen-3709182b4/" target="_blank" rel="noopener">jasper-jensen</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/JazzyJJ0601" target="_blank" rel="noopener">JazzyJJ0601</a></dd></div></dl></div></section>
+<footer><div class="w">© 2026 Jasper Jensen</div></footer>
 <dialog id="d" aria-labelledby="dt"><button type="button" class="x" id="dx" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button><div class="dl" id="db"></div></dialog>
 <script>
 const G="https://github.com/JazzyJJ0601/";
@@ -390,7 +357,7 @@ lim:["Single-head attention and no position embeddings.","Tiny data, CPU, float6
 plain:"Built to understand every moving part. A full gradient check found four real bugs in my first version; with them fixed, the model learns more than which letter usually follows which."}
 ];
 const t=document.getElementById('track');
-t.innerHTML=C.map((c,i)=>`<li><button type="button" aria-haspopup="dialog" data-i="${i}"><div><h3>${c.title}</h3><small>${c.tags.replace(' · ',', ')}</small></div><p>${c.m.replace(/\d-bit/g,x=>`<span class="nb">${x}</span>`)}</p><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></button></li>`).join('');
+t.innerHTML=C.map((c,i)=>`<li><button type="button" aria-haspopup="dialog" data-i="${i}"><div><h3>${c.title}</h3><small>${c.tags.replace(' · ',', ')}</small></div><p>${c.m.replace(/\d-bit/g,x=>`<span class="nb">${x}</span>`)}<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></p></button></li>`).join('');
 document.querySelectorAll('.cnt').forEach(e=>e.textContent=C.length);
 const dg=document.getElementById('d'),db=document.getElementById('db');let opener=null;
 function openCard(b){const c=C[+b.dataset.i];opener=b;
@@ -399,14 +366,20 @@ db.innerHTML=`<p class="by">${c.tags.replace(' · ',', ')}</p><h3 id="dt">${c.ti
 <h4>Results</h4><p>${c.m}</p><div class="tw" tabindex="0" role="region" aria-label="Results table"><table><thead><tr>${c.th.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${c.tr.map((r,j)=>`<tr${c.me.includes(j)?' class="me"':''}>${r.map((v,k)=>k?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join('')}</tr>`).join('')}</tbody></table></div><p class="tn">${c.tn}</p>
 <h4>Honest limits</h4><ul>${c.lim.map(l=>`<li>${l}</li>`).join('')}</ul>
 <h4>What this means</h4><p class="plain">${c.plain}</p>
-<a class="gh" href="${G}${c.repo}" target="_blank" rel="noopener">Code and full results on GitHub</a>`;
+<a class="btn" href="${G}${c.repo}" target="_blank" rel="noopener">Code and full results on GitHub</a>`;
 dg.showModal();db.scrollTop=0;document.documentElement.classList.add('lock')}
 t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openCard(b)});
 document.getElementById('dx').addEventListener('click',()=>dg.close());
 dg.addEventListener('click',e=>{if(e.target===dg)dg.close()});
 dg.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(opener)opener.focus()});
-const sc=document.getElementById('screen'),v=document.getElementById('v');
+const sc=document.getElementById('film'),v=document.getElementById('v');
 function go(s){sc.classList.add('on');v.controls=true;const k=()=>{if(s!=null)v.currentTime=s};if(v.readyState)k();else v.addEventListener('loadedmetadata',k,{once:true});v.play().catch(()=>{});v.focus({preventScroll:true})}
 document.getElementById('play').addEventListener('click',()=>go());
+document.getElementById('watch').addEventListener('click',e=>{e.preventDefault();go();sc.scrollIntoView({block:'center'})});
+const bg=document.getElementById('bg'),still=matchMedia('(prefers-reduced-motion:reduce)');
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!still.matches)bg.play().catch(()=>{});else bg.pause()}).observe(bg);
+const root=document.documentElement,tb=document.getElementById('theme'),mc=document.querySelector('meta[name=theme-color]');
+function label(){const l=root.dataset.theme=='light';tb.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');mc.content=l?'#ffffff':'#0b1117'}label();
+tb.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()});
 document.querySelectorAll('.jump button').forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.t);sc.scrollIntoView({block:'center'})}));
 </script></body></html>
