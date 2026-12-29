@@ -9,7 +9,7 @@
 <script>try{if(localStorage.getItem("theme")=="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:dark;--bg:#0b1117;--band:#111920;--ink:#edf1f3;--soft:#a9b5bd;--rule:#25303a;--track:#1c262f;--bar:#6f7f8b;--acc:#ff7d5e;--btn:#edf1f3;--btnink:#0b1117;--me:#2b211f;--side:max(5vw,20px)}
+:root{color-scheme:dark;--bg:#0b1117;--band:#111920;--ink:#edf1f3;--soft:#a9b5bd;--rule:#25303a;--track:#1c262f;--bar:#6f7f8b;--acc:#ff7d5e;--btn:#edf1f3;--btnink:#0b1117;--me:#2b211f;--side:clamp(20px,5vw,72px);--hh:clamp(560px,calc(100svh - 4rem),1100px)}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--band:#f2f5f7;--ink:#111a21;--soft:#51606b;--rule:#dce3e8;--track:#e8edf1;--bar:#93a2ad;--acc:#c4401f;--btn:#111a21;--btnink:#fff;--me:#fbeae4}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -32,7 +32,7 @@ nav{display:flex;align-items:center;gap:1.8rem;font-size:.98rem}nav a{text-decor
 #theme{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}#theme:hover{color:var(--ink)}#theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #theme .moon{display:none}[data-theme=light] #theme .moon{display:block}[data-theme=light] #theme .sun{display:none}
 /* opening */
-.hero{position:relative;background:#000b16;color:#edf1f3;min-height:min(calc(100svh - 4rem),860px);display:flex;align-items:center;overflow:hidden}
+.hero{position:relative;background:#000b16;color:#edf1f3;min-height:var(--hh);display:flex;align-items:center;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b16 21%,#000b1600 46%)}.hero .w{position:relative;z-index:1;width:100%;padding-block:4rem}
 h1{font-size:clamp(2.7rem,5.4vw,4.7rem);line-height:1.04;letter-spacing:-.035em}
@@ -99,7 +99,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#040
 .tw th[scope=row],.tw th:first-child{text-align:left;white-space:normal;min-width:9rem}.tw thead th{color:var(--soft);white-space:normal;vertical-align:bottom}.tw tr.me>*{background:var(--me);font-weight:600}
 .dl .tn{font-size:.93rem;margin-top:.7rem}.dl .btn{margin-top:1.8rem}
 @media(min-width:821px){.hero p{max-width:17em}.hero .soft{max-width:22em}.hero video{transform:translateX(5%)}}
-@media(min-width:1600px){.hero video{transform:translateX(10%)}}
+@media(min-width:1400px){.hero video{--vw:calc(var(--hh)*16/9);inset:0 auto auto calc(50% - 100px - var(--vw)*.37);width:var(--vw);height:var(--hh);transform:none;-webkit-mask-image:linear-gradient(90deg,transparent 22.500%,#000 48%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent 22.500%,#000 48%,#000 95%,transparent)}.hero:after{display:none}}
 @media(max-width:1000px){.offer dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.top,.us,.nw,.fit,.exh,.fig,.end{grid-template-columns:minmax(0,1fr)}.nw figure{position:static}.nw img{aspect-ratio:1}.list button{grid-template-columns:minmax(0,1fr)}
 .hero{align-items:flex-end;min-height:min(calc(100svh - 4rem),760px)}.hero video{height:62%;object-position:71% 50%}.hero:after{background:linear-gradient(#000b1600 44%,#000b16 62%)}.hero .w{padding-block:0 2.6rem;margin-top:46svh}}
@@ -112,7 +112,7 @@ dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}.dl{pa
 <header><div class="w"><a href="#top">Jasper Jensen</a><nav aria-label="Main"><a class="opt" href="#safety">Ulterior Safety</a><a href="#work">Experiments</a><a class="opt" href="#nightwatch">Nightwatch</a><a href="#contact">Contact</a>
 <button type="button" id="theme" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/></svg></button></nav></div></header>
 <main id="top">
-<section class="hero"><video id="bg" muted loop playsinline preload="auto" poster="assets/opening.webp" aria-hidden="true" tabindex="-1"><source src="assets/opening.mp4" type="video/mp4"></video>
+<section class="hero"><video id="bg" muted loop playsinline preload="auto" poster="assets/opening-still.webp" aria-hidden="true" tabindex="-1"><source src="assets/opening-1080.mp4" type="video/mp4" media="(max-width: 820px)"><source src="assets/opening-1440.mp4" type="video/mp4"></video>
 <div class="w"><h1>Jasper Jensen</h1><p>I build AI you can check, and software that runs real machines.</p><p class="soft">Founder of Ulterior Safety. Open to work and work experience.</p>
 <div class="act"><a class="btn" href="#film" id="watch"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M0 0l13 7.500L0 15z"/></svg>Watch the film</a><a href="#contact">Get in touch</a></div></div></section>
 <section class="w sec" id="safety">
