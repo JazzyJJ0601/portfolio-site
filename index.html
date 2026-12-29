@@ -420,6 +420,9 @@ const a=performance.now(),d=await r.arrayBuffer(),dt=(performance.now()-a)/1e3;s
 // measure real downloads only: a piece the browser already has saved arrives instantly and says nothing about the connection
 function rate(u,n,dt){if(n<5e5)return;const e=performance.getEntriesByName(new URL(u,location.href).href).pop();if(e&&e.transferSize<n/2||dt<.02)return;const m=n*8/dt/1e6;speed=speed?speed*.6+m*.4:m}
 try{performance.setResourceTimingBufferSize(1000)}catch(e){}
+// if the piece just added still leaves nothing to play here, step forward to where the film does start
+function land(n){const t=v.currentTime,b=sb.buffered;for(let i=0;i<b.length;i++)if(b.end(i)>t){const a=b.start(i);if(a>t&&a-t<4.5)v.currentTime=a+.01;return}
+if(n<NUM-1&&Math.floor((t+.2)/SEG)==n)v.currentTime=(n+1)*SEG+.01}
 async function pump(){if(busy||!sb||ms.readyState=='closed')return;busy=true;try{for(;;){
 const t=v.currentTime,e=ends(t),q=want();if(q!=level){const old=level;level=q;show();
  // keep what is about to play, replace the rest with the new quality
@@ -430,7 +433,7 @@ if(e-t>cap)break;
 ctl=new AbortController();ctl.n=n;const g=level;if(made!=g){inits[g]=inits[g]||await get(DIR[g]+'init.mp4');await put(inits[g]);made=g}
 const d=await get(DIR[g]+String(n).padStart(2,'0')+'.m4s',ctl.signal);ctl=null;
 try{await put(d)}catch(x){if(x.name!='QuotaExceededError')throw x;cap=Math.max(10,e-t-5);break}
-if(hold&&ends(v.currentTime)-v.currentTime>14)resume()}}catch(e){ctl=null;if(e.name!='AbortError'){console.warn('film',e);setTimeout(pump,1500)}else setTimeout(pump)}finally{busy=false}}
+land(n);if(hold&&ends(v.currentTime)-v.currentTime>14)resume()}}catch(e){ctl=null;if(e.name!='AbortError'){console.warn('film',e);setTimeout(pump,1500)}else setTimeout(pump)}finally{busy=false}}
 // on a slow connection, stop once and build up a buffer instead of stuttering
 function resume(){hold=false;sc.classList.remove('wait');v.play().catch(()=>{})}
 v.addEventListener('waiting',()=>{if(sb&&!v.seeking&&!v.paused&&v.currentTime-from>2&&ends(v.currentTime)-v.currentTime<1&&speed<RATE[level]*1.2){hold=true;v.pause();pump()}});
@@ -438,7 +441,7 @@ v.addEventListener('seeked',()=>{from=v.currentTime});
 function load(){if(v.src)return;
 // give the film the whole connection: if the opening clip is still downloading, go back to its still picture
 const b=$('bg'),f=b.buffered;if(!(f.length&&f.end(f.length-1)>=b.duration-.1)){b.pause();b.querySelectorAll('source').forEach(x=>x.remove());b.load()}
-if(streams){ms=new MSE();v.disableRemotePlayback=true;v.src=URL.createObjectURL(ms);ms.addEventListener('sourceopen',()=>{if(sb)return;sb=ms.addSourceBuffer(TYPE);sb.timestampOffset=-1/12;ms.duration=LEN;pump()})}
+if(streams){ms=new MSE();v.disableRemotePlayback=true;v.src=URL.createObjectURL(ms);ms.addEventListener('sourceopen',()=>{if(sb)return;sb=ms.addSourceBuffer(TYPE);sb.timestampOffset=-.0829;/* the first frame must land just after 0: strict browsers throw away a frame before 0 and everything up to the next keyframe */ms.duration=LEN;pump()})}
 else{level=want();v.src=apple?DIR[level]+'v.m3u8':'assets/film-720.mp4';show()}}
 function setQ(q){pick=q;try{localStorage.setItem('quality',q)}catch(e){}if(streams){if(ctl)ctl.abort();pump()}else if(apple&&want()!=level){const t=v.currentTime,p=!v.paused;level=want();v.src=DIR[level]+'v.m3u8';v.addEventListener('loadedmetadata',()=>{v.currentTime=t;if(p)v.play()},{once:true})}show()}
 function show(){$('qa').textContent=level?(level==2160?'4K':level+'p'):'';document.querySelectorAll('#qm button').forEach(b=>b.setAttribute('aria-checked',b.dataset.q==pick))}
