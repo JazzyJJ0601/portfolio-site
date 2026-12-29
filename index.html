@@ -63,7 +63,7 @@ h1{font-size:clamp(2.7rem,5.4vw,4.7rem);line-height:1.04;letter-spacing:-.035em}
 .nw figcaption{margin-top:.9rem}
 .nw .lede{margin-top:1.1rem}
 .nw dl{margin-top:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 3vw}.nw dt{font-weight:500}.nw dd{color:var(--soft);margin-top:.25rem;font-size:1rem}
-.log{margin-top:2.4rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:1.3rem 1.5rem 1.4rem}
+.log{margin-top:2.4rem;border:1px solid var(--rule);border-radius:6px;background:var(--band);padding:1.3rem 1.5rem 1.4rem}
 .log p{font-weight:500}.log ol{list-style:none;margin-top:.8rem}.log li{padding:.42rem 0;color:var(--soft);display:flex;gap:.8rem;align-items:baseline;font-size:1rem}
 .log li:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--bar);transform:translateY(-.1em)}.log li.hot{color:var(--ink)}.log li.hot:before{background:var(--acc)}
 /* small machines */
@@ -109,7 +109,7 @@ dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}.dl{pa
 @media(max-width:350px){nav a[href="#work"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play span,.list button{transition:none}}
 </style></head><body>
-<header><div class="w"><a href="#top">Jasper Jensen</a><nav aria-label="Main"><a class="opt" href="#safety">Ulterior Safety</a><a class="opt" href="#nightwatch">Nightwatch</a><a href="#work">Experiments</a><a href="#contact">Contact</a>
+<header><div class="w"><a href="#top">Jasper Jensen</a><nav aria-label="Main"><a class="opt" href="#safety">Ulterior Safety</a><a href="#work">Experiments</a><a class="opt" href="#nightwatch">Nightwatch</a><a href="#contact">Contact</a>
 <button type="button" id="theme" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/></svg></button></nav></div></header>
 <main id="top">
 <section class="hero"><video id="bg" muted loop playsinline preload="auto" poster="assets/opening.webp" aria-hidden="true" tabindex="-1"><source src="assets/opening.mp4" type="video/mp4"></video>
@@ -132,7 +132,17 @@ dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}.dl{pa
 <li><b>ShieldGemma 9B<small>Google, reads the text</small></b><strong>46.6%</strong><div class="meter"><i style="--n:46.6%"></i></div></li></ul>
 <p class="fine">The same 1,259 prompts for all three, none used in training. Ghost P ran on a copy of Qwen3.5-9B with its safety training removed. The test set is ours and favours Ghost P somewhat. On two smaller sets, Llama Guard 3 was ahead. One model family so far, and no outside audit yet. How the detector reads the model is not published.</p></div></div>
 </section>
-<section class="band" id="nightwatch"><div class="w sec nw">
+<section class="band" id="shrink"><div class="w sec"><div class="fit"><div><h2>Big models need big hardware.</h2><p class="lede soft">Most people can't run the best models. A model's weights and memory decide what machine it needs. I work on that problem: same model, far less to carry.</p></div>
+<div><ul class="sz"><li>Full precision<div class="meter"><i style="--n:100%"></i></div></li><li>Half the bits<div class="meter"><i style="--n:50%"></i></div></li><li>A quarter<div class="meter"><i style="--n:25%"></i></div></li><li>Streamed on demand<div class="meter"><i style="--n:12%"></i></div></li></ul><p class="fine" style="margin-top:.7rem">Illustration of the idea, not a benchmark. Real measurements live in each repo.</p></div></div>
+<div class="offer" id="can"><h2>What I can do for you</h2><dl><div><dt>Fit models into less memory</dt><dd>Quantization, compression and offloading so large models run on the hardware you already own.</dd></div>
+<div><dt>Make inference faster</dt><dd>Speculative decoding, smarter caching and attention tricks that cut the wait per token.</dd></div>
+<div><dt>Prove it with numbers</dt><dd>Ideas get measured on real models like Qwen3-8B and written up honestly, including what didn't work.</dd></div>
+<div><dt>Ship it</dt><dd>Code you can clone and run today, in public, with a clear readme.</dd></div></dl></div></div></section>
+<section id="work"><div class="w sec"><div class="exh"><h2><span class="cnt">18</span> <span class="nb">open-source</span> experiments</h2><p class="lede soft">I make big AI models smaller, faster and cheaper to run. All of these are measured on real models or data, including the ones that failed. Open any one for the method, the results and the limits.</p></div>
+<ul class="list" id="track"></ul></div></section>
+<section class="band" id="figment"><div class="w sec fig"><img src="assets/figment.webp" width="1600" height="900" loading="lazy" alt="A desktop made by Figment: a city at night over dark water, with a menu of eight line icons">
+<div><p class="name">Figment</p><h2>A tiny Linux that interviews you, then builds your system.</h2><p class="soft">This desktop came out of one conversation: writing and music, late at night, in a rainy city.</p><p class="go" style="margin-top:.8rem"><a href="https://github.com/JazzyJJ0601/figment" target="_blank" rel="noopener">Figment on GitHub</a></p><p class="fine">Early preview, running in a test virtual machine.</p></div></div></section>
+<section id="nightwatch"><div class="w sec nw">
 <figure><img src="assets/pleiades.webp" width="975" height="1818" loading="lazy" alt="The Pleiades star cluster: bright blue-white stars with faint blue dust glowing around two of them"><figcaption class="fine">Taken by Nightwatch on 26 December 2026. The Pleiades, stacked from 477 frames, 21.5 minutes of light.</figcaption></figure>
 <div><p class="name">Nightwatch</p><h2>It runs a telescope on its own.</h2>
 <p class="lede soft">Nightwatch drives a motorised telescope with nobody at the controls. It looks, decides, moves, then checks that it was right.</p>
@@ -142,16 +152,6 @@ dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}.dl{pa
 <div><dt>Tested first</dt><dd>Missions run against a simulated telescope, rain and sudden stops included, as well as on the real one.</dd></div></dl>
 <div class="log"><p>From its log: a simulated night with rain</p><ol><li>Moving to M35</li><li>Focus is sharp. Star size 2.0 pixels</li><li>M35 is centred. Within 2 arcminutes</li><li>Capturing M35</li><li class="hot">It's raining. Folding the arm</li><li>Waiting for the weather</li><li>The weather is fine again</li><li>M35 is centred. Within 2 arcminutes</li></ol></div></div>
 </div></section>
-<section class="w sec" id="shrink"><div class="fit"><div><h2>Big models need big hardware.</h2><p class="lede soft">Most people can't run the best models. A model's weights and memory decide what machine it needs. I work on that problem: same model, far less to carry.</p></div>
-<div><ul class="sz"><li>Full precision<div class="meter"><i style="--n:100%"></i></div></li><li>Half the bits<div class="meter"><i style="--n:50%"></i></div></li><li>A quarter<div class="meter"><i style="--n:25%"></i></div></li><li>Streamed on demand<div class="meter"><i style="--n:12%"></i></div></li></ul><p class="fine" style="margin-top:.7rem">Illustration of the idea, not a benchmark. Real measurements live in each repo.</p></div></div>
-<div class="offer" id="can"><h2>What I can do for you</h2><dl><div><dt>Fit models into less memory</dt><dd>Quantization, compression and offloading so large models run on the hardware you already own.</dd></div>
-<div><dt>Make inference faster</dt><dd>Speculative decoding, smarter caching and attention tricks that cut the wait per token.</dd></div>
-<div><dt>Prove it with numbers</dt><dd>Ideas get measured on real models like Qwen3-8B and written up honestly, including what didn't work.</dd></div>
-<div><dt>Ship it</dt><dd>Code you can clone and run today, in public, with a clear readme.</dd></div></dl></div></section>
-<section class="band" id="work"><div class="w sec"><div class="exh"><h2><span class="cnt">18</span> <span class="nb">open-source</span> experiments</h2><p class="lede soft">I make big AI models smaller, faster and cheaper to run. All of these are measured on real models or data, including the ones that failed. Open any one for the method, the results and the limits.</p></div>
-<ul class="list" id="track"></ul></div></section>
-<section class="w sec fig" id="figment"><img src="assets/figment.webp" width="1600" height="900" loading="lazy" alt="A desktop made by Figment: a city at night over dark water, with a menu of eight line icons">
-<div><p class="name">Figment</p><h2>A tiny Linux that interviews you, then builds your system.</h2><p class="soft">This desktop came out of one conversation: writing and music, late at night, in a rainy city.</p><p class="go" style="margin-top:.8rem"><a href="https://github.com/JazzyJJ0601/figment" target="_blank" rel="noopener">Figment on GitHub</a></p><p class="fine">Early preview, running in a test virtual machine.</p></div></section>
 </main>
 <section class="band" id="contact"><div class="w sec end"><h2>Got a hard AI problem? Let's talk.</h2>
 <dl><div><dt>Email</dt><dd><a href="mailto:jasperjensen8888@gmail.com">jasperjensen8888@gmail.com</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jasper-jensen-3709182b4/" target="_blank" rel="noopener">jasper-jensen</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/JazzyJJ0601" target="_blank" rel="noopener">JazzyJJ0601</a></dd></div></dl></div></section>
